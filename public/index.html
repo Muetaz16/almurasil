@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المراسل | بوابة إخبارية متكاملة</title>
+  <!-- Google Fonts Cairo & Outfit -->
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- FontAwesome Icons for modern design -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- -------------------------------------------------------------
+       HEADER & NAVIGATION
+       ------------------------------------------------------------- -->
+  <header>
+    <!-- Top Mini Bar -->
+    <div class="top-bar">
+      <div class="container">
+        <div class="top-bar-links">
+          <a href="#">من نحن</a>
+          <a href="#">اتصل بنا</a>
+          <a href="#">سياسة الخصوصية</a>
+          <a href="#">شروط الاستخدام</a>
+        </div>
+        <div class="social-icons-wrapper">
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+          <button class="search-trigger-btn" id="openSearchBtn"><i class="fa fa-magnifying-glass"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <nav class="main-nav">
+      <div class="container">
+        <!-- Logo -->
+        <a href="/" class="logo-wrapper">
+          <div class="logo-icon">م</div>
+          <div class="logo-text">
+            <h1>المراسل</h1>
+            <span>منصة إخبارية متكاملة</span>
+          </div>
+        </a>
+
+        <!-- Categories Menu -->
+        <ul class="nav-menu">
+          <li class="nav-item active" data-category="all"><a href="#" class="nav-link">الرئيسية</a></li>
+          <li class="nav-item" data-category="تكنولوجيا"><a href="#" class="nav-link">تكنولوجيا</a></li>
+          <li class="nav-item" data-category="اقتصاد"><a href="#" class="nav-link">اقتصاد</a></li>
+          <li class="nav-item" data-category="صحة"><a href="#" class="nav-link">صحة</a></li>
+          <li class="nav-item" data-category="ثقافة"><a href="#" class="nav-link">ثقافة</a></li>
+          <li class="nav-item" data-category="علوم"><a href="#" class="nav-link">علوم</a></li>
+          <li class="nav-item" data-category="رياضة"><a href="#" class="nav-link">رياضة</a></li>
+        </ul>
+
+        <!-- Action Buttons -->
+        <div class="header-actions">
+          <button class="btn-premium" id="openBookmarksBtn">
+            <i class="fa-regular fa-bookmark"></i> المحفوظات
+          </button>
+          <button class="btn-premium" style="background: linear-gradient(135deg, #a855f7, #6366f1);" id="subscribeBtn">
+            <i class="fa-regular fa-star"></i> اشترك الآن
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- -------------------------------------------------------------
+       HERO CAROUSEL SLIDER
+       ------------------------------------------------------------- -->
+  <section class="hero-slider-section" id="heroSection">
+    <div class="container" style="position: relative;">
+      <div id="heroActiveContainer" class="hero-slider-container">
+        <!-- Dynamic Hero content injected by Javascript -->
+      </div>
+      <!-- Slider Arrows -->
+      <button class="slider-arrow slider-arrow-prev" id="heroPrevBtn"><i class="fa fa-chevron-right"></i></button>
+      <button class="slider-arrow slider-arrow-next" id="heroNextBtn"><i class="fa fa-chevron-left"></i></button>
+      
+      <!-- Dots indicator -->
+      <div class="slider-dots" id="heroDotsContainer">
+        <!-- Dynamic dots injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------------
+       LATEST NEWS GRID (4 CARDS)
+       ------------------------------------------------------------- -->
+  <main class="container">
+    <section class="section-wrapper">
+      <div class="section-header">
+        <h2 class="section-title">أحدث الأخبار</h2>
+        <a href="#" class="view-all-link" id="viewAllLatest">عرض الكل <i class="fa fa-chevron-left"></i></a>
+      </div>
+      <div class="articles-grid" id="latestNewsGrid">
+        <!-- Dynamic Latest news cards injected by Javascript -->
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------
+         SPLIT ROW: MOST READ (5 ITEMS) & FEATURED BANNER
+         ------------------------------------------------------------- -->
+    <section class="section-wrapper split-row-grid">
+      <!-- Most Read Sidebar (5 items) -->
+      <aside class="most-read-sidebar">
+        <div class="section-header" style="margin-bottom: 20px; border-right-color: #a855f7;">
+          <h2 class="section-title" style="font-size: 20px;">الأكثر قراءة</h2>
+        </div>
+        <div class="most-read-list" id="mostReadList">
+          <!-- Dynamic most read items injected by JS -->
+        </div>
+      </aside>
+
+      <!-- Featured Banner Carousel (Right Side) -->
+      <div class="featured-large-banner" id="featuredBanner">
+        <!-- Dynamic Featured Article content injected by JS -->
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------
+         DIVERSE TOPICS CAROUSEL (ICON BUBBLES)
+         ------------------------------------------------------------- -->
+    <section class="section-wrapper">
+      <div class="section-header">
+        <h2 class="section-title">مواضيع متنوعة</h2>
+        <a href="#" class="view-all-link">عرض الكل <i class="fa fa-chevron-left"></i></a>
+      </div>
+      <div class="topics-row">
+        <div class="topic-bubble active" data-topic="all">
+          <div class="topic-icon-box"><i class="fa fa-globe"></i></div>
+          <span class="topic-name">الكل</span>
+        </div>
+        <div class="topic-bubble" data-topic="تكنولوجيا">
+          <div class="topic-icon-box"><i class="fa fa-microchip"></i></div>
+          <span class="topic-name">تكنولوجيا</span>
+        </div>
+        <div class="topic-bubble" data-topic="اقتصاد">
+          <div class="topic-icon-box"><i class="fa fa-chart-line"></i></div>
+          <span class="topic-name">اقتصاد</span>
+        </div>
+        <div class="topic-bubble" data-topic="صحة">
+          <div class="topic-icon-box"><i class="fa fa-heart-pulse"></i></div>
+          <span class="topic-name">صحة</span>
+        </div>
+        <div class="topic-bubble" data-topic="أسلوب حياة">
+          <div class="topic-icon-box"><i class="fa fa-seedling"></i></div>
+          <span class="topic-name">أسلوب حياة</span>
+        </div>
+        <div class="topic-bubble" data-topic="ثقافة">
+          <div class="topic-icon-box"><i class="fa fa-book-open"></i></div>
+          <span class="topic-name">ثقافة</span>
+        </div>
+        <div class="topic-bubble" data-topic="بيئة">
+          <div class="topic-icon-box"><i class="fa fa-leaf"></i></div>
+          <span class="topic-name">بيئة</span>
+        </div>
+        <div class="topic-bubble" data-topic="علوم">
+          <div class="topic-icon-box"><i class="fa fa-atom"></i></div>
+          <span class="topic-name">علوم</span>
+        </div>
+        <div class="topic-bubble" data-topic="رياضة">
+          <div class="topic-icon-box"><i class="fa fa-volleyball"></i></div>
+          <span class="topic-name">رياضة</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------
+         SELECTED ARTICLES GRID (4 CARDS)
+         ------------------------------------------------------------- -->
+    <section class="section-wrapper">
+      <div class="section-header">
+        <h2 class="section-title">مقالات مختارة</h2>
+        <a href="#" class="view-all-link">عرض الكل <i class="fa fa-chevron-left"></i></a>
+      </div>
+      <div class="articles-grid" id="selectedNewsGrid">
+        <!-- Dynamic Selected cards injected by JS -->
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------
+         NEWSLETTER BANNER
+         ------------------------------------------------------------- -->
+    <section class="newsletter-banner">
+      <div class="newsletter-container">
+        <div class="newsletter-info">
+          <h2 class="newsletter-title">اشترك في نشرتنا البريدية</h2>
+          <p class="newsletter-description">احصل على آخر الأخبار والمقالات المميزة مباشرة إلى بريدك الإلكتروني.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm">
+          <div class="newsletter-input-wrapper">
+            <i class="fa-regular fa-envelope" style="opacity: 0.5;"></i>
+            <input type="email" placeholder="أدخل بريدك الإلكتروني" class="newsletter-input" required id="newsletterEmail">
+          </div>
+          <button type="submit" class="newsletter-submit-btn">اشترك الآن</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- -------------------------------------------------------------
+       FOOTER
+       ------------------------------------------------------------- -->
+  <footer>
+    <div class="container footer-columns-grid">
+      <!-- About Column -->
+      <div class="footer-about">
+        <div class="logo-wrapper">
+          <div class="logo-icon">م</div>
+          <div class="logo-text">
+            <h1 style="color: white;">المراسل</h1>
+            <span>منصة إخبارية متكاملة</span>
+          </div>
+        </div>
+        <p class="footer-about-text">
+          بوابة المراسل الإخبارية تقدم تغطية شاملة وحصرية لأحدث المستجدات والابتكارات في العالم الرقمي والتقني، والصحة، والعلوم، والاقتصاد، والثقافة بأسلوب تحليلي راقٍ وموضوعي.
+        </p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="footer-social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="footer-social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="footer-social-icon"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h3 class="footer-column-title">روابط سريعة</h3>
+        <ul class="footer-column-links">
+          <li><a href="/">الرئيسية</a></li>
+          <li><a href="#" class="filter-link" data-category="أخبار">أخبار</a></li>
+          <li><a href="#" class="filter-link" data-category="تكنولوجيا">تكنولوجيا</a></li>
+          <li><a href="#" class="filter-link" data-category="اقتصاد">اقتصاد</a></li>
+          <li><a href="#" class="filter-link" data-category="صحة">صحة</a></li>
+        </ul>
+      </div>
+
+      <!-- Categories Links -->
+      <div>
+        <h3 class="footer-column-title">أقسام المجلة</h3>
+        <ul class="footer-column-links">
+          <li><a href="#" class="filter-link" data-category="أسلوب حياة">أسلوب حياة</a></li>
+          <li><a href="#" class="filter-link" data-category="ثقافة">ثقافة</a></li>
+          <li><a href="#" class="filter-link" data-category="علوم">علوم</a></li>
+          <li><a href="#" class="filter-link" data-category="رياضة">رياضة</a></li>
+          <li><a href="#" class="filter-link" data-category="بيئة">بيئة</a></li>
+        </ul>
+      </div>
+
+      <!-- Info Links -->
+      <div>
+        <h3 class="footer-column-title">معلومات</h3>
+        <ul class="footer-column-links">
+          <li><a href="#">من نحن</a></li>
+          <li><a href="#">اتصل بنا</a></li>
+          <li><a href="#">سياسة الخصوصية</a></li>
+          <li><a href="#">شروط الاستخدام</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div>
+        <h3 class="footer-column-title">تواصل معنا</h3>
+        <div class="footer-contact-list">
+          <div class="footer-contact-item">
+            <i class="fa fa-envelope" style="color: var(--color-primary);"></i>
+            <span>info@almorasel.com</span>
+          </div>
+          <div class="footer-contact-item" style="direction: ltr; justify-content: flex-end;">
+            <span>+966 123 456 789</span>
+            <i class="fa fa-phone" style="color: var(--color-primary); margin-left: 12px;"></i>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa fa-location-dot" style="color: var(--color-primary);"></i>
+            <span>الرياض، المملكة العربية السعودية</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="container footer-copyright-bar">
+      <p>© جميع الحقوق محفوظة - بوابة المراسل الرقمية</p>
+      <p style="font-family: 'Outfit';">Designed by Antigravity</p>
+    </div>
+  </footer>
+
+  <!-- -------------------------------------------------------------
+       BOOKMARKS PERSISTENT DRAWER
+       ------------------------------------------------------------- -->
+  <div class="bookmarks-drawer" id="bookmarksDrawer">
+    <div class="drawer-header">
+      <h3 class="drawer-title"><i class="fa-regular fa-bookmark" style="color: var(--color-primary);"></i> مقالاتي المحفوظة</h3>
+      <button class="drawer-close-btn" id="closeBookmarksBtn"><i class="fa fa-times fa-lg"></i></button>
+    </div>
+    <div class="bookmarks-shelf-items" id="bookmarksShelf">
+      <!-- Bookmarked items injected by JS -->
+    </div>
+  </div>
+
+  <!-- -------------------------------------------------------------
+       SEARCH SYSTEM OVERLAY MODAL
+       ------------------------------------------------------------- -->
+  <div class="search-overlay" id="searchOverlay">
+    <button class="search-overlay-close" id="closeSearchBtn"><i class="fa fa-times"></i></button>
+    <div class="search-modal-container">
+      <input type="text" placeholder="ابحث عن المقالات أو الأخبار..." class="search-modal-input" id="searchInput">
+      <p class="search-modal-hint">اضغط على Enter للبحث الفوري، أو Esc للخروج.</p>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- CORE CLIENT JAVASCRIPT -->
+  <script src="/js/main.js"></script>
+</body>
+</html>

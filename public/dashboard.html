@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم | إنجاز</title>
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- -------------------------------------------------------------
+       SIDEBAR CONTROL PANEL
+       ------------------------------------------------------------- -->
+  <aside class="dashboard-sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">إ</div>
+      <div class="sidebar-logo-text">
+        <h2>إنجاز</h2>
+        <span>غرفة إدارة المحتوى</span>
+      </div>
+    </div>
+
+    <ul class="sidebar-menu">
+      <li class="sidebar-menu-item active">
+        <a href="#"><i class="fa fa-chart-pie"></i> لوحة التحكم</a>
+      </li>
+      <li class="sidebar-menu-item">
+        <a href="/"><i class="fa fa-globe"></i> عرض الموقع</a>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <button class="sidebar-btn-back" onclick="window.location.href='/'">
+        <i class="fa fa-arrow-right"></i> الانتقال للموقع الرئيسي
+      </button>
+    </div>
+  </aside>
+
+  <!-- -------------------------------------------------------------
+       MAIN CONTENT SPACE
+       ------------------------------------------------------------- -->
+  <main class="dashboard-main">
+    <header class="dashboard-header">
+      <div class="dashboard-header-title">
+        <h1>لوحة التحكم وإدارة المحتوى</h1>
+        <p>مرحباً بك في غرفة نشر وإدارة المقالات الصحفية لمنصة إنجاز الإخبارية.</p>
+      </div>
+      <div class="admin-profile">
+        <div class="admin-avatar">A</div>
+        <div style="font-size: 13px;">
+          <strong style="display: block;">مسؤول النظام</strong>
+          <span style="opacity: 0.6;">محرر رئيسي</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- -------------------------------------------------------------
+         ANALYTICS METRICS CARD GRID
+         ------------------------------------------------------------- -->
+    <section class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-info">
+          <h3>إجمالي الأخبار</h3>
+          <div class="metric-value" id="statTotalArticles">0</div>
+        </div>
+        <div class="metric-icon-box"><i class="fa fa-newspaper"></i></div>
+      </div>
+
+      <div class="metric-card success">
+        <div class="metric-info">
+          <h3>قراءات المقالات</h3>
+          <div class="metric-value" id="statTotalViews">0</div>
+        </div>
+        <div class="metric-icon-box"><i class="fa fa-eye"></i></div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-info">
+          <h3>الأقسام النشطة</h3>
+          <div class="metric-value" id="statActiveCategories">8</div>
+        </div>
+        <div class="metric-icon-box"><i class="fa fa-folder-tree"></i></div>
+      </div>
+
+      <div class="metric-card danger">
+        <div class="metric-info">
+          <h3>الأخبار المثبتة</h3>
+          <div class="metric-value" id="statPinnedArticles">2</div>
+        </div>
+        <div class="metric-icon-box"><i class="fa fa-thumbtack"></i></div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------
+         SPLIT ROW: CREATION FORM & MANAGE LIST
+         ------------------------------------------------------------- -->
+    <section class="dashboard-split-grid">
+      
+      <!-- News Publisher Form (Right Side) -->
+      <article class="panel-card">
+        <h2 class="panel-title">نشر خبر جديد</h2>
+        <form class="news-form" id="newsPublisherForm">
+          
+          <div class="form-group">
+            <label for="newsTitle">عنوان الخبر *</label>
+            <input type="text" id="newsTitle" class="form-input" placeholder="اكتب عنواناً جذاباً ومختصراً..." required>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div class="form-group">
+              <label for="newsCategory">قسم الخبر *</label>
+              <select id="newsCategory" class="form-input" style="background-color: #111827; cursor: pointer;" required>
+                <option value="" disabled selected>اختر قسم الخبر...</option>
+                <option value="تكنولوجيا">تكنولوجيا</option>
+                <option value="اقتصاد">اقتصاد</option>
+                <option value="صحة">صحة</option>
+                <option value="أسلوب حياة">أسلوب حياة</option>
+                <option value="ثقافة">ثقافة</option>
+                <option value="بيئة">بيئة</option>
+                <option value="علوم">علوم</option>
+                <option value="رياضة">رياضة</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="newsReadTime">مدة القراءة</label>
+              <input type="text" id="newsReadTime" class="form-input" placeholder="مثال: 5 دقائق للقراءة (أو اتركه فارغاً ليحسب تلقائياً)">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="newsImage">الصورة المرفقة</label>
+            <select id="newsImage" class="form-input" style="background-color: #111827; cursor: pointer;">
+              <option value="">تلقائي حسب القسم المختار (موصى به)</option>
+              <option value="/assets/images/hero_ai.png">تكنولوجيا - ذكاء اصطناعي وطبيعة رقمية</option>
+              <option value="/assets/images/latest_environment.png">بيئة - طاقة خضراء وتوربينات</option>
+              <option value="/assets/images/latest_economy.png">اقتصاد - مخططات تداول وأسهم</option>
+              <option value="/assets/images/latest_technology.png">تكنولوجيا - هواتف ذكية ومستقبلية</option>
+              <option value="/assets/images/latest_culture.png">ثقافة - أعمدة يونانية عتيقة وغروب</option>
+              <option value="/assets/images/featured_travel.png">أسلوب حياة - بحيرة وجبال وسفر</option>
+              <option value="/assets/images/selected_sports.png">رياضة - ملعب كرة قدم وأضواء</option>
+              <option value="/assets/images/selected_culture.png">ثقافة - مكتبة خشبية وكتب دافئة</option>
+              <option value="/assets/images/selected_health.png">صحة - طبق سلطة صحية متكاملة</option>
+              <option value="/assets/images/selected_science.png">علوم - دماغ بشري ومسارات عصبية</option>
+            </select>
+          </div>
+
+          <div class="form-checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="newsIsHero">
+              <span>تثبيت كخبر رئيسي أعلى الصفحة (Hero Slider)</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="newsIsFeatured">
+              <span>تثبيت كخبر مميز في المنتصف (Featured Banner)</span>
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label for="newsContent">نص المقال والخبر *</label>
+            <textarea id="newsContent" class="form-input" placeholder="اكتب نص الخبر والتحليلات بالتفصيل هنا..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit">نشر الخبر على الموقع الفوري</button>
+        </form>
+      </article>
+
+      <!-- Pinned / Published List Shelf (Left Side) -->
+      <article class="panel-card">
+        <h2 class="panel-title">إدارة الأخبار المنشورة</h2>
+        <div class="articles-shelf" id="adminArticlesShelf">
+          <!-- Dynamic articles list injected by Javascript -->
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- Toast Notification Container for Admin Feedbacks -->
+  <div id="toastContainer" style="position: fixed; bottom: 24px; left: 24px; z-index: 10000; display: flex; flex-direction: column; gap: 12px;"></div>
+
+  <!-- CORE DASHBOARD CLIENT SCRIPT -->
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
